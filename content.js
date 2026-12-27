@@ -7,6 +7,9 @@
 
   let host = null;
   let autoHideTimer = null;
+  let exitTimer = null;
+  let building = null;
+  let generation = 0;
   let visible = false;
   let acted = false;
 
@@ -61,7 +64,15 @@
     shadow.querySelector('[data-action="drank"]').disabled = true;
     const status = shadow.querySelector("[data-status]");
     if (inExtension) {
-      const result = await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_DRANK" });
+      const current = generation;
+      const result = await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_DRANK" }).catch(() => null);
+      if (current !== generation) return;
+      if (!result?.ok) {
+        status.textContent = "Could not confirm. Check your total.";
+        acted = false;
+        shadow.querySelector('[data-action="drank"]').disabled = false;
+        return;
+      }
       status.textContent = result.streak > 1
         ? `Nice! ${result.glassesToday} of ${result.goal} today — ${result.streak}-day streak!`
         : `Nice! ${result.glassesToday} of ${result.goal} glasses today.`;
@@ -91,7 +102,12 @@
   }
 
   async function show(payload = {}) {
-    if (!host) await buildOverlay();
+    if (!host) {
+      building = building || buildOverlay();
+      await building;
+    }
+    generation += 1;
+    clearTimeout(exitTimer);
     acted = false;
     visible = true;
     host.style.display = "block";
@@ -117,9 +133,11 @@
     if (reason === "missed" && inExtension && !acted) {
       chrome.runtime.sendMessage({ type: "SPIDER_PEEK_MISSED" }).catch(() => {});
     }
+    generation += 1;
     const peek = host.shadowRoot.querySelector(".peek");
     peek.classList.add("leaving");
-    setTimeout(() => {
+    clearTimeout(exitTimer);
+    exitTimer = setTimeout(() => {
       if (host) host.style.display = "none";
     }, 650);
   }
