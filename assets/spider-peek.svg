@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" role="img" aria-label="A friendly red spider hanging from a web strand, holding a glass of water">
+  <title>Spider Peek holding a glass of water</title>
+  <defs>
+    <radialGradient id="bodyRed" cx="38%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#ff5a4e"/>
+      <stop offset="55%" stop-color="#e62429"/>
+      <stop offset="100%" stop-color="#b80f1a"/>
+    </radialGradient>
+    <linearGradient id="waterBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .strand { stroke:#e5e7eb; stroke-width:3; stroke-linecap:round; stroke-dasharray:1 7; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+    .leg { fill:none; stroke:#c8101e; stroke-width:15; stroke-linecap:round; stroke-linejoin:round; }
+    .leg-dark { stroke:#8f0a16; }
+    .wiggle-a { transform-origin:104px 150px; animation:wiggleA 1.6s ease-in-out infinite; }
+    .wiggle-b { transform-origin:156px 150px; animation:wiggleB 1.6s ease-in-out infinite; }
+    .wave { transform-origin:150px 128px; animation:wave 1.1s ease-in-out infinite; }
+    .glass-arm { transform-origin:152px 168px; animation:offer 1.8s ease-in-out infinite; }
+    .eye { transform-origin:center; transform-box:fill-box; animation:blink 4.2s ease-in-out infinite; }
+    .drop { animation:bob 1.8s ease-in-out infinite; }
+    .drop-2 { animation:bob 1.8s ease-in-out .45s infinite; }
+    .web-lines { fill:none; stroke:rgba(90,0,10,.45); stroke-width:2; }
+    @keyframes wiggleA { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-5deg)} }
+    @keyframes wiggleB { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(5deg)} }
+    @keyframes wave { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-16deg)} }
+    @keyframes offer { 0%,100%{transform:rotate(0deg) translateY(0)} 50%{transform:rotate(-4deg) translateY(-5px)} }
+    @keyframes blink { 0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.08)} }
+    @keyframes bob { 0%,100%{transform:translateY(0);opacity:.95} 50%{transform:translateY(-7px);opacity:1} }
+    @media (prefers-reduced-motion: reduce) {
+      .wiggle-a,.wiggle-b,.wave,.glass-arm,.eye,.drop,.drop-2 { animation:none; }
+    }
+  </style>
+
+  <!-- web strand he drops in on -->
+  <line class="strand" x1="130" y1="0" x2="130" y2="86"/>
+  <circle cx="130" cy="88" r="5" fill="#f8fafc"/>
+
+  <!-- back legs -->
+  <g class="wiggle-a">
+    <path class="leg leg-dark" d="M102 150 L58 128 L34 160"/>
+    <path class="leg leg-dark" d="M100 176 L52 182 L30 220"/>
+    <path class="leg leg-dark" d="M108 202 L72 238 L78 276"/>
+  </g>
+  <g class="wiggle-b">
+    <path class="leg leg-dark" d="M158 176 L206 182 L226 216"/>
+    <path class="leg leg-dark" d="M152 202 L188 238 L182 276"/>
+  </g>
+
+  <!-- waving front leg -->
+  <g class="wave">
+    <path class="leg" d="M154 128 L196 102 L216 70"/>
+    <circle cx="218" cy="66" r="10" fill="#e62429"/>
+  </g>
+  <!-- peeking front leg, gripping the strand -->
+  <path class="leg" d="M106 126 L96 92 L122 82"/>
+
+  <!-- abdomen -->
+  <ellipse cx="130" cy="190" rx="46" ry="56" fill="url(#bodyRed)"/>
+  <path class="web-lines" d="M92 168 Q130 190 168 168 M88 196 Q130 218 172 196 M130 140 L130 244 M104 148 Q116 196 108 238 M156 148 Q144 196 152 238"/>
+  <!-- little spider emblem on the belly -->
+  <g fill="#1e3a8a">
+    <ellipse cx="130" cy="202" rx="7" ry="11"/>
+    <circle cx="130" cy="188" r="5"/>
+    <path d="M124 190 L108 178 M124 198 L106 198 M125 206 L110 218 M136 190 L152 178 M136 198 L154 198 M135 206 L150 218" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- head -->
+  <circle cx="130" cy="122" r="42" fill="url(#bodyRed)"/>
+  <path class="web-lines" d="M92 108 Q130 128 168 108 M96 140 Q130 156 164 140 M130 82 L130 162 M108 88 Q118 122 110 154 M152 88 Q142 122 150 154"/>
+  <!-- big friendly eyes -->
+  <g class="eye">
+    <path d="M98 116 Q108 100 122 108 Q124 126 110 132 Q98 130 98 116Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="112" cy="117" r="4.5" fill="#111827"/>
+  </g>
+  <g class="eye">
+    <path d="M162 116 Q152 100 138 108 Q136 126 150 132 Q162 130 162 116Z" fill="#ffffff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="148" cy="117" r="4.5" fill="#111827"/>
+  </g>
+  <circle cx="102" cy="140" r="7" fill="#fda4af" opacity=".8"/>
+  <circle cx="158" cy="140" r="7" fill="#fda4af" opacity=".8"/>
+  <path d="M118 146 Q130 156 142 146" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- arm offering the glass of water -->
+  <g class="glass-arm">
+    <path class="leg" d="M158 168 L196 178"/>
+    <g>
+      <path d="M188 150 L228 150 L222 204 Q221 212 213 212 L203 212 Q195 212 194 204Z" fill="rgba(224,242,254,.55)" stroke="#bae6fd" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M191 166 L225 166 L221 202 Q220 208 214 208 L202 208 Q196 208 195 202Z" fill="url(#waterBlue)"/>
+      <path d="M191 166 Q199 160 208 166 Q217 172 225 166" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
+      <rect x="211" y="128" width="6" height="34" rx="3" transform="rotate(14 214 145)" fill="#facc15"/>
+      <circle cx="200" cy="188" r="3.5" fill="#e0f2fe" opacity=".9"/>
+      <circle cx="214" cy="196" r="2.6" fill="#e0f2fe" opacity=".9"/>
+    </g>
+  </g>
+
+  <!-- floating droplets -->
+  <path class="drop" d="M52 96 Q64 114 64 124 a12 12 0 1 1 -24 0 Q40 114 52 96Z" fill="#38bdf8"/>
+  <path class="drop-2" d="M222 238 Q231 251 231 258 a9 9 0 1 1 -18 0 Q213 251 222 238Z" fill="#38bdf8"/>
+</svg>

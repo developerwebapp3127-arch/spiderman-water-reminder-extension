@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Red spider logo with a blue water droplet on a navy badge">
+  <title>Spider Peek logo</title>
+  <rect width="512" height="512" rx="112" fill="#0b3b8f"/>
+  <circle cx="256" cy="256" r="218" fill="#071f4d"/>
+  <g fill="#e62429">
+    <path d="M238 218 L150 108 L176 238 L92 268 L226 262Z"/>
+    <path d="M274 218 L362 108 L336 238 L420 268 L286 262Z"/>
+    <path d="M232 286 L118 330 L176 452 L150 344 L238 306Z"/>
+    <path d="M280 286 L394 330 L336 452 L362 344 L274 306Z"/>
+    <ellipse cx="256" cy="252" rx="48" ry="44"/>
+    <path d="M256 282 Q302 306 292 356 Q284 398 256 410 Q228 398 220 356 Q210 306 256 282Z"/>
+  </g>
+  <circle cx="240" cy="238" r="7" fill="#ffffff"/>
+  <circle cx="272" cy="238" r="7" fill="#ffffff"/>
+  <path d="M256 424 Q278 452 278 468 a22 22 0 1 1 -44 0 Q234 452 256 424Z" fill="#0ea5e9"/>
+  <path d="M246 452 Q240 466 246 476" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+</svg>
