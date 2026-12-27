@@ -24,7 +24,7 @@
       "run_at": "document_idle"
     }
   ],
-  "description": "Chibi Spider-Man peeks into your tab on a web strand and reminds you to drink water — now with smart scheduling, streaks, and stats.",
+  "description": "Spider-Man hangs upside down from a web to remind you to drink water — smart scheduling, streaks, and stats included.",
   "host_permissions": [
     "http://*/*",
     "https://*/*"
