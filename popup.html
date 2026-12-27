@@ -16,8 +16,15 @@
   </header>
 
   <section class="glasses" aria-live="polite">
-    <div class="count"><span id="glassesToday">0</span><small>/ <span id="goal">8</span> glasses today</small></div>
+    <div class="count-row">
+      <div class="count"><span id="glassesToday">0</span><small>/ <span id="goal">8</span> glasses today</small></div>
+      <div id="streak" class="streak" title="Consecutive days hitting your goal"></div>
+    </div>
     <div id="dots" class="dots" aria-hidden="true"></div>
+    <div class="chart-wrap">
+      <div id="chart" class="chart" role="img" aria-label="Glasses per day, last 7 days"></div>
+      <p id="weekSummary" class="week-summary"></p>
+    </div>
   </section>
 
   <label class="row">
@@ -37,9 +44,23 @@
     </select>
   </label>
 
+  <label class="row">
+    <span>Daily goal</span>
+    <select id="goalSelect">
+      <option value="4">4 glasses</option>
+      <option value="6">6 glasses</option>
+      <option value="8" selected>8 glasses</option>
+      <option value="10">10 glasses</option>
+      <option value="12">12 glasses</option>
+    </select>
+  </label>
+
   <button id="test" class="primary" type="button">Peek now</button>
   <p id="status" class="status" aria-live="polite"></p>
-  <button id="reset" class="link" type="button">Reset today's count</button>
+  <div class="footer-links">
+    <button id="options" class="link" type="button">Smart settings</button>
+    <button id="reset" class="link" type="button">Reset today</button>
+  </div>
 
   <script src="popup.js"></script>
 </body>
