@@ -140,7 +140,7 @@ button:disabled {
 }
 @media (prefers-reduced-motion: reduce) {
   .peek.show, .peek.leaving, .peek.show .mascot,
-  .peek.show .bubble, .peek.celebrate .mascot {
+  .peek.show .bubble, .peek.urgent .bubble, .peek.celebrate .mascot {
     animation-delay: 0s;
     animation-duration: 0.01s;
     animation-iteration-count: 1;
