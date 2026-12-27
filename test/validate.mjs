@@ -11,13 +11,18 @@ if (manifest.manifest_version !== 3) fail("manifest_version must be 3");
 const referenced = new Set([
   manifest.background.service_worker,
   manifest.action.default_popup,
+  manifest.options_page,
   ...Object.values(manifest.icons),
   ...Object.values(manifest.action.default_icon),
   ...manifest.content_scripts.flatMap((entry) => entry.js),
   ...manifest.web_accessible_resources.flatMap((entry) => entry.resources),
-  "content.css", "popup.css", "popup.js", "preview.html",
+  "content.css", "popup.css", "popup.js", "options.css", "options.js",
+  "preview.html", "index.html", "CHANGELOG.md",
+  "lib/hydration-engine.js", "test/hydration-engine.test.mjs",
+  ".github/workflows/ci.yml",
   "assets/generated/spider-water-logo.png",
 ]);
+if (!manifest.permissions.includes("idle")) fail("idle permission required for idle-aware reminders");
 for (const file of referenced) {
   if (!existsSync(join(root, file))) fail(`missing file: ${file}`);
 }
