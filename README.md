@@ -1,8 +1,23 @@
 # Spider Peek — Drink Water Reminder
 
-A Chrome extension where chibi Spider-Man **peeks into your tab** — dropping in from the top of the page on a web strand, swinging, waving, kicking his boots, blinking, shooting a little web, and holding up a glass of water to remind you to hydrate.
+A Chrome extension where Spider-Man **peeks into your tab upside down** — descending on a web strand, pendulum-swinging, tilting his mask, squinting his eyes with a glint, and reminding you to hydrate.
 
-![Spider Peek logo](assets/generated/spider-water-logo.png)
+<p align="center">
+  <img src="assets/spider-peek.svg" alt="Spider-Man hanging upside down from a web strand" width="320">
+</p>
+
+## Demo
+
+Watch the whole flow — deep focus, the upside-down peek, logging a glass,
+and the stats dashboard:
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Spider Peek demo: Spider-Man peeks in upside down, reminds you to drink water, logs a glass, and shows the stats dashboard" width="800">
+</p>
+
+<p align="center">
+  <a href="docs/demo.mp4">▶ Watch the MP4 version (14s)</a>
+</p>
 
 ## What it does
 
@@ -43,10 +58,11 @@ python3 -m http.server 8000
 | `lib/hydration-engine.js` | Pure, unit-tested hydration logic: quiet hours, adaptive intervals, streaks, weekly stats |
 | `options.html` / `options.css` / `options.js` | Smart-settings page: quiet hours, adaptive/idle toggles, data export/import |
 | `index.html` | Landing redirect to the animation preview (for GitHub Pages) |
+| `docs/demo.gif` / `docs/demo.mp4` | Demo video of the full reminder flow (regenerate with `docs/make-demo.py`) |
 | `content.js` | Injects the peek overlay (Shadow DOM, so page styles can't break it) |
 | `content.css` | Drop-in, swing, speech-bubble, celebrate, and climb-out animations |
 | `popup.html` / `popup.css` / `popup.js` | Toolbar popup: interval, on/off, daily progress, test peek |
-| `assets/spider-peek.svg` | Animated chibi Spider-Man SVG: big web-pattern mask, huge white eyes, waving web-shooter arm, glass of water, kicking red boots, blinking, droplets |
+| `assets/spider-peek.svg` | Animated upside-down Spider-Man SVG: web descent, pendulum swing, mask tilt, eye squint and glint |
 | `assets/spider-logo.svg` | Spider logo used in the popup and preview |
 | `assets/water-drop.svg` | Water droplet asset |
 | `assets/generated/spider-water-logo.png` | AI-generated logo artwork the SVG logo was rebuilt from |
