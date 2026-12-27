@@ -3,28 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spider Peek — Animation Preview</title>
+  <title>Spider-Man | Water break</title>
+  <link rel="icon" href="assets/spider-logo.svg" type="image/svg+xml">
   <style>
-    body { margin:0; min-height:100vh; display:grid; place-items:center; font-family:"Segoe UI",system-ui,sans-serif;
-      color:#f8fafc; background:radial-gradient(circle at 80% 0,#1d4ed8,#071f4d 55%,#450a0a); text-align:center; padding:24px; }
-    h1 { font-size:clamp(30px,6vw,54px); margin:0 0 10px; }
-    p { color:#bfdbfe; font-size:18px; }
-    button { margin-top:18px; padding:13px 24px; font:inherit; font-weight:800; color:#fff;
-      background:#e62429; border:0; border-radius:999px; cursor:pointer; }
-    img { width:120px; border-radius:26px; }
+    body {
+      margin: 0;
+      height: 100dvh;
+      background: radial-gradient(ellipse at 50% 15%, #406eb5, #142957 55%, #060f28);
+      font-family: system-ui, sans-serif;
+    }
+    button {
+      position: fixed;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      font: 700 15px system-ui, sans-serif;
+      border-radius: 30px;
+      color: white;
+      padding: 12px 24px;
+      background: #0b1738;
+      border: 1px solid #90b8e0;
+      cursor: pointer;
+    }
+    button:hover { background: #12265c; }
   </style>
 </head>
 <body>
-  <main>
-    <img src="assets/spider-logo.svg" alt="Spider Peek logo">
-    <h1>Spider Peek</h1>
-    <p>Preview the drop-in, swing, wave, and water-glass animation without installing the extension.</p>
-    <button id="peek" type="button">Make him peek</button>
-  </main>
+  <button id="replay" type="button">Replay reminder</button>
   <script src="content.js"></script>
   <script>
-    document.getElementById("peek").addEventListener("click", () => window.__spiderPeek.show());
-    window.addEventListener("load", () => setTimeout(() => window.__spiderPeek.show(), 500));
+    document.getElementById("replay").addEventListener("click", () => window.__spiderPeek.show());
+    window.addEventListener("load", () => setTimeout(() => window.__spiderPeek.show(), 400));
   </script>
 </body>
 </html>
