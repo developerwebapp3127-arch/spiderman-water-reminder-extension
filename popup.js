@@ -15,7 +15,15 @@ function renderChart(week, goal) {
     `Last 7 days: ${week.total} glasses · avg ${week.average}/day · goal hit ${week.goalDays} day${week.goalDays === 1 ? "" : "s"}`;
 }
 
+function ensureOption(select, value, label) {
+  if (![...select.options].some((o) => o.value === String(value))) {
+    select.add(new Option(label, String(value)));
+  }
+}
+
 function render(state) {
+  ensureOption($("interval"), state.settings.intervalMinutes, `${state.settings.intervalMinutes} min`);
+  ensureOption($("goalSelect"), state.goal, `${state.goal} glasses`);
   $("glassesToday").textContent = state.glassesToday;
   $("goal").textContent = state.goal;
   $("enabled").checked = state.settings.enabled;
@@ -34,14 +42,10 @@ async function refresh() {
   render(await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_GET_STATE" }));
 }
 
-async function saveSettings() {
+async function saveSettings(field, value) {
   const state = await chrome.runtime.sendMessage({
     type: "SPIDER_PEEK_SET_SETTINGS",
-    settings: {
-      enabled: $("enabled").checked,
-      intervalMinutes: Number($("interval").value),
-      goal: Number($("goalSelect").value),
-    },
+    settings: { [field]: value },
   });
   render(state);
   $("status").textContent = $("enabled").checked
@@ -49,9 +53,9 @@ async function saveSettings() {
     : "Reminders paused. He'll wait on the rooftop.";
 }
 
-$("enabled").addEventListener("change", saveSettings);
-$("interval").addEventListener("change", saveSettings);
-$("goalSelect").addEventListener("change", saveSettings);
+$("enabled").addEventListener("change", () => saveSettings("enabled", $("enabled").checked));
+$("interval").addEventListener("change", () => saveSettings("intervalMinutes", Number($("interval").value)));
+$("goalSelect").addEventListener("change", () => saveSettings("goal", Number($("goalSelect").value)));
 
 $("test").addEventListener("click", async () => {
   const result = await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_TEST" });
