@@ -1,6 +1,6 @@
 # Spider Peek — Drink Water Reminder
 
-A Chrome extension where a friendly red spider logo **peeks into your tab** — dropping in from the top of the page on a web strand, swinging, waving, and holding up a glass of water to remind you to hydrate.
+A Chrome extension where chibi Spider-Man **peeks into your tab** — dropping in from the top of the page on a web strand, swinging, waving, kicking his boots, blinking, shooting a little web, and holding up a glass of water to remind you to hydrate.
 
 ![Spider Peek logo](assets/generated/spider-water-logo.png)
 
@@ -39,7 +39,7 @@ python3 -m http.server 8000
 | `content.js` | Injects the peek overlay (Shadow DOM, so page styles can't break it) |
 | `content.css` | Drop-in, swing, speech-bubble, celebrate, and climb-out animations |
 | `popup.html` / `popup.css` / `popup.js` | Toolbar popup: interval, on/off, daily progress, test peek |
-| `assets/spider-peek.svg` | Animated SVG mascot: web strand, waving leg, blinking eyes, glass of water, droplets |
+| `assets/spider-peek.svg` | Animated chibi Spider-Man SVG: big web-pattern mask, huge white eyes, waving web-shooter arm, glass of water, kicking red boots, blinking, droplets |
 | `assets/spider-logo.svg` | Spider logo used in the popup and preview |
 | `assets/water-drop.svg` | Water droplet asset |
 | `assets/generated/spider-water-logo.png` | AI-generated logo artwork the SVG logo was rebuilt from |
@@ -57,4 +57,4 @@ Checks that the manifest parses, every referenced file exists, and the SVGs are 
 
 ## Disclaimer
 
-Fan-made personal project for fun and hydration. Not affiliated with, endorsed by, or sponsored by Marvel or Disney. Spider-Man and related marks belong to their respective owners; the artwork here is an original spider-logo mascot created for this project.
+Fan-made personal project for fun and hydration. Not affiliated with, endorsed by, or sponsored by Marvel or Disney. Spider-Man and related marks belong to their respective owners; the mascot is fan art drawn as an animated SVG for this personal project.

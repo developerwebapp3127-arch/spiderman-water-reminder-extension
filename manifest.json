@@ -24,7 +24,7 @@
       "run_at": "document_idle"
     }
   ],
-  "description": "A friendly red spider logo peeks into your tab on a web strand and reminds you to drink water.",
+  "description": "Chibi Spider-Man peeks into your tab on a web strand and reminds you to drink water.",
   "host_permissions": [
     "http://*/*",
     "https://*/*"
