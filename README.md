@@ -55,6 +55,12 @@ node test/validate.mjs
 
 Checks that the manifest parses, every referenced file exists, and the SVGs are well-formed enough to ship.
 
+## Troubleshooting
+
+- **No peek on a tab:** Chrome blocks content scripts on `chrome://` and extension pages, so Spider Peek falls back to a desktop notification there. Try a regular `http://` or `https://` page.
+- **Changes not showing:** after editing files, open `chrome://extensions` and click the reload icon on Spider Peek, then refresh the tab.
+- **Reminder interval:** open the toolbar popup to change the interval or turn reminders off and back on to reschedule the alarm.
+
 ## Disclaimer
 
 Fan-made personal project for fun and hydration. Not affiliated with, endorsed by, or sponsored by Marvel or Disney. Spider-Man and related marks belong to their respective owners; the mascot is fan art drawn as an animated SVG for this personal project.
