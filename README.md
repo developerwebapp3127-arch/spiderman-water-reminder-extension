@@ -6,12 +6,16 @@ A Chrome extension where chibi Spider-Man **peeks into your tab** — dropping i
 
 ## What it does
 
-- Drops in from the top-right of your active tab on a web strand, with a bounce, a gentle swing, waving and wiggling legs, blinking eyes, and a comic speech bubble.
-- Reminds you every **45 minutes** by default (15 min – 2 hours, configurable in the popup).
-- **Drank it** logs a glass toward your daily goal of 8; the toolbar badge shows today's count.
+- Drops in from the top-right of your active tab on a web strand, with a bounce, a gentle swing, waving and wiggling legs, blinking eyes, and a comic speech bubble with progress dots.
+- **Smart scheduling (v2):** adaptive cadence — sooner when reminders keep getting missed or snoozed, slower once the daily goal is met.
+- **Quiet hours:** no peeking overnight (default 22:00–07:00); the next reminder lands when quiet hours end.
+- **Idle-aware:** away from the keyboard? He waits and peeks when you return.
+- **Escalating messages** the more reminders are missed; keyboard shortcuts `D` / `S` / `Esc` in the bubble.
+- **Stats dashboard:** streak, 7-day chart, weekly average in the popup; full smart settings, data export/import on the options page.
+- **Drank it** logs a glass toward your configurable daily goal; the badge shows today's count, `✓` at goal, `…` while a peek waits for your return.
 - **Snooze 10 min** sends him back up the strand and brings him back shortly.
 - If he can't peek into a page (for example `chrome://` pages), he sends a desktop notification instead.
-- Respects `prefers-reduced-motion`.
+- Respects `prefers-reduced-motion`. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install (developer mode)
 
@@ -35,7 +39,10 @@ python3 -m http.server 8000
 | File | Purpose |
 | --- | --- |
 | `manifest.json` | Manifest V3 extension definition |
-| `background.js` | Alarm scheduling, settings, glass counting, badge, notifications |
+| `background.js` | Smart scheduling (adaptive/quiet/idle), settings, stats, badge, notifications |
+| `lib/hydration-engine.js` | Pure, unit-tested hydration logic: quiet hours, adaptive intervals, streaks, weekly stats |
+| `options.html` / `options.css` / `options.js` | Smart-settings page: quiet hours, adaptive/idle toggles, data export/import |
+| `index.html` | Landing redirect to the animation preview (for GitHub Pages) |
 | `content.js` | Injects the peek overlay (Shadow DOM, so page styles can't break it) |
 | `content.css` | Drop-in, swing, speech-bubble, celebrate, and climb-out animations |
 | `popup.html` / `popup.css` / `popup.js` | Toolbar popup: interval, on/off, daily progress, test peek |
@@ -51,9 +58,12 @@ The mascot is a single animated SVG, so it stays crisp at any size. Want differe
 
 ```bash
 node test/validate.mjs
+node --test test/hydration-engine.test.mjs
 ```
 
-Checks that the manifest parses, every referenced file exists, and the SVGs are well-formed enough to ship.
+Checks that the manifest parses, every referenced file exists, the SVGs are
+well-formed, and the hydration engine (quiet hours, adaptive intervals,
+streaks, weekly stats) behaves. CI runs both on every push and pull request.
 
 ## Troubleshooting
 
