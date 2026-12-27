@@ -2,6 +2,10 @@
 
 ## 2.0.0 — Smart hydration engine
 
+- **New mascot artwork:** Spider-Man now hangs upside down from his web —
+  descent, pendulum swing, mask tilt, eye squint and glint, with a matching
+  preview page design.
+
 - **Adaptive scheduling:** reminders come sooner when they keep getting missed
   or snoozed, and back off once the daily goal is met.
 - **Quiet hours:** no peeking overnight (default 22:00–07:00, configurable);
