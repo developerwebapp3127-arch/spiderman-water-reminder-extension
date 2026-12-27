@@ -2,6 +2,11 @@
 
 ## 2.0.0 — Smart hydration engine
 
+- **QA hardening:** one-shot alarm rescheduling (no 8-hour cadence after
+  quiet hours), working v1 settings migration, overlay build retry,
+  confirmed peek delivery with notification fallback, serialized storage
+  writes, sanitized data import, partial settings saves, and accessibility
+  fixes (focus, live status, reduced-motion urgent bubble).
 - **New mascot artwork:** Spider-Man now hangs upside down from his web —
   descent, pendulum swing, mask tilt, eye squint and glint, with a matching
   preview page design.
