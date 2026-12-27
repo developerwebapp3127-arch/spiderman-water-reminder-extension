@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spider Peek — Drink Water</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="assets/spider-logo.svg" alt="" width="54" height="54">
+    <div>
+      <h1>Spider Peek</h1>
+      <p>Your friendly neighborhood water reminder</p>
+    </div>
+  </header>
+
+  <section class="glasses" aria-live="polite">
+    <div class="count"><span id="glassesToday">0</span><small>/ <span id="goal">8</span> glasses today</small></div>
+    <div id="dots" class="dots" aria-hidden="true"></div>
+  </section>
+
+  <label class="row">
+    <span>Reminders</span>
+    <input id="enabled" type="checkbox" checked>
+  </label>
+
+  <label class="row">
+    <span>Peek every</span>
+    <select id="interval">
+      <option value="15">15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="45" selected>45 minutes</option>
+      <option value="60">1 hour</option>
+      <option value="90">90 minutes</option>
+      <option value="120">2 hours</option>
+    </select>
+  </label>
+
+  <button id="test" class="primary" type="button">Peek now</button>
+  <p id="status" class="status" aria-live="polite"></p>
+  <button id="reset" class="link" type="button">Reset today's count</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

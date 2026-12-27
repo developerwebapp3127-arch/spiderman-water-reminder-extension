@@ -1,0 +1,147 @@
+:host {
+  all: initial;
+}
+.peek {
+  position: fixed;
+  top: 0;
+  right: 28px;
+  z-index: 2147483647;
+  width: 300px;
+  font-family: "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+  transform: translateY(-115%);
+  pointer-events: none;
+}
+.peek.show {
+  animation: drop-in 1.15s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  pointer-events: auto;
+}
+.peek.leaving {
+  animation: climb-out 0.65s ease-in forwards;
+}
+.swing {
+  transform-origin: 50% 0;
+}
+.peek.show .swing {
+  animation: swing 2.8s ease-in-out 0.9s infinite;
+}
+.mascot {
+  width: 190px;
+  margin: 0 auto;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+}
+.mascot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bubble {
+  position: relative;
+  margin-top: -34px;
+  padding: 16px 18px 14px;
+  background: #ffffff;
+  color: #111827;
+  border: 3px solid #111827;
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: scale(0.7) translateY(10px);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border-left: 3px solid #111827;
+  border-top: 3px solid #111827;
+  transform: translateX(-50%) rotate(45deg);
+}
+.peek.show .bubble {
+  animation: bubble-pop 0.45s cubic-bezier(0.22, 1.6, 0.36, 1) 0.75s forwards;
+}
+.peek.celebrate .mascot {
+  animation: celebrate 0.7s ease-in-out;
+}
+.title {
+  margin: 0 22px 4px 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.sub {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #475569;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border: 2px solid #111827;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #075985;
+  cursor: pointer;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+button.primary {
+  background: #0284c7;
+  color: #ffffff;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+}
+.close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+}
+@keyframes drop-in {
+  0% { transform: translateY(-115%); }
+  55% { transform: translateY(14px); }
+  72% { transform: translateY(-10px); }
+  86% { transform: translateY(5px); }
+  100% { transform: translateY(0); }
+}
+@keyframes climb-out {
+  to { transform: translateY(-118%); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(2.4deg); }
+  50% { transform: rotate(-2.4deg); }
+}
+@keyframes bubble-pop {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes celebrate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-16px) rotate(-4deg); }
+  70% { transform: translateY(-6px) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek.show, .peek.leaving, .peek.show .swing,
+  .peek.show .bubble, .peek.celebrate .mascot {
+    animation-duration: 0.01s;
+    animation-iteration-count: 1;
+  }
+}
+@media (max-width: 420px) {
+  .peek { right: 10px; width: min(300px, calc(100vw - 20px)); }
+}
