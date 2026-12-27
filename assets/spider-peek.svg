@@ -1,156 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" role="img" aria-label="Chibi Spider-Man hanging from a web strand, waving and holding a glass of water">
-  <title>Chibi Spider-Man peeking in with a glass of water</title>
-  <defs>
-    <radialGradient id="maskRed" cx="38%" cy="28%" r="85%">
-      <stop offset="0%" stop-color="#ff6b5e"/>
-      <stop offset="52%" stop-color="#e62429"/>
-      <stop offset="100%" stop-color="#a30d18"/>
-    </radialGradient>
-    <linearGradient id="suitBlue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#1e3a8a"/>
-    </linearGradient>
-    <linearGradient id="waterBlue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="100%" stop-color="#0284c7"/>
-    </linearGradient>
-    <clipPath id="headClip">
-      <path d="M84 118 C84 66 122 38 170 38 C218 38 256 66 256 118 C256 158 228 196 170 198 C112 196 84 158 84 118 Z"/>
-    </clipPath>
-    <clipPath id="torsoClip">
-      <path d="M130 190 L210 190 L222 254 Q170 270 118 254 Z"/>
-    </clipPath>
-  </defs>
-  <style>
-    .strand { stroke:#e5e7eb; stroke-width:3; stroke-linecap:round; stroke-dasharray:1 7; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-    .hero { animation:bob 2.4s ease-in-out infinite; }
-    .head { transform-origin:170px 196px; animation:tilt 2.4s ease-in-out infinite; }
-    .wave { transform-origin:130px 208px; animation:wave 1.15s ease-in-out infinite; }
-    .glass-arm { transform-origin:210px 208px; animation:offer 1.8s ease-in-out infinite; }
-    .leg-l { transform-origin:142px 258px; animation:kickL 1.2s ease-in-out infinite; }
-    .leg-r { transform-origin:198px 258px; animation:kickR 1.2s ease-in-out infinite; }
-    .eye { transform-origin:center; transform-box:fill-box; animation:blink 4.2s ease-in-out infinite; }
-    .web-shot { transform-origin:42px 156px; animation:webShot 1.15s ease-in-out infinite; }
-    .drop { animation:bobDrop 1.8s ease-in-out infinite; }
-    .drop-2 { animation:bobDrop 1.8s ease-in-out .45s infinite; }
-    .web-lines { fill:none; stroke:rgba(80,0,8,.5); stroke-width:2.2; }
-    .outline { stroke:#7f1d1d; stroke-width:3; stroke-linejoin:round; }
-    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
-    @keyframes tilt { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
-    @keyframes wave { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-17deg)} }
-    @keyframes offer { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(5deg) translateY(-4px)} }
-    @keyframes kickL { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(6deg)} }
-    @keyframes kickR { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-6deg)} }
-    @keyframes blink { 0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.08)} }
-    @keyframes webShot { 0%,100%{transform:scale(.75);opacity:.35} 50%{transform:scale(1.12);opacity:1} }
-    @keyframes bobDrop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
-    @media (prefers-reduced-motion: reduce) {
-      .hero,.head,.wave,.glass-arm,.leg-l,.leg-r,.eye,.web-shot,.drop,.drop-2 { animation:none; }
-    }
-  </style>
-
-  <!-- web strands he peeks in on -->
-  <line class="strand" x1="170" y1="0" x2="170" y2="42"/>
-  <line class="strand" x1="52" y1="0" x2="46" y2="140"/>
-  <circle cx="170" cy="44" r="5" fill="#f8fafc"/>
-
-  <g class="hero">
-    <!-- crouched blue legs with red boots, soles toward the viewer -->
-    <g class="leg-l">
-      <path d="M142 256 L104 284 L116 320" fill="none" stroke="url(#suitBlue)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-      <g transform="rotate(-13 120 334)">
-        <ellipse cx="120" cy="334" rx="25" ry="31" fill="url(#maskRed)" class="outline"/>
-        <path class="web-lines" d="M98 322 Q120 334 142 322 M97 340 Q120 352 143 340 M120 305 L120 364 M106 310 Q112 334 106 358 M134 310 Q128 334 134 358"/>
-      </g>
-    </g>
-    <g class="leg-r">
-      <path d="M198 256 L236 284 L224 320" fill="none" stroke="url(#suitBlue)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-      <g transform="rotate(13 220 334)">
-        <ellipse cx="220" cy="334" rx="25" ry="31" fill="url(#maskRed)" class="outline"/>
-        <path class="web-lines" d="M198 322 Q220 334 242 322 M197 340 Q220 352 243 340 M220 305 L220 364 M206 310 Q212 334 206 358 M234 310 Q228 334 234 358"/>
-      </g>
-    </g>
-
-    <!-- hips and torso -->
-    <path d="M120 246 Q170 264 220 246 L226 282 Q196 292 178 278 Q170 270 162 278 Q144 292 114 282 Z" fill="url(#suitBlue)" class="outline"/>
-    <path d="M130 190 L210 190 L222 254 Q170 270 118 254 Z" fill="url(#maskRed)" class="outline"/>
-    <g clip-path="url(#torsoClip)">
-      <path d="M118 190 L136 190 L130 262 L112 254 Z" fill="url(#suitBlue)"/>
-      <path d="M222 190 L204 190 L210 262 L228 254 Z" fill="url(#suitBlue)"/>
-      <path class="web-lines" d="M140 206 Q170 218 200 206 M138 238 Q170 250 202 238 M170 192 L170 264"/>
-    </g>
-    <!-- white spider emblem -->
-    <g>
-      <ellipse cx="170" cy="228" rx="8" ry="13" fill="#ffffff"/>
-      <circle cx="170" cy="212" r="6" fill="#ffffff"/>
-      <path d="M163 214 L148 202 M162 222 L145 221 M163 232 L150 244 M177 214 L192 202 M178 222 L195 221 M177 232 L190 244"
-            fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-    </g>
-    <path d="M120 250 Q170 266 220 250" fill="none" stroke="#111827" stroke-width="5"/>
-
-    <!-- left arm out in a web-shooter pose, waving -->
-    <g class="wave">
-      <path d="M130 208 L80 190 L54 166" fill="none" stroke="url(#maskRed)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="web-lines" d="M104 186 L96 208 M76 176 L70 198"/>
-      <g stroke="#c8101e" stroke-width="9" stroke-linecap="round">
-        <path d="M48 158 L28 140"/>
-        <path d="M50 154 L38 130"/>
-        <path d="M56 152 L54 126"/>
-        <path d="M62 156 L74 134"/>
-      </g>
-      <circle cx="52" cy="160" r="14" fill="url(#maskRed)" class="outline"/>
-      <g class="web-shot" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round">
-        <path d="M42 156 L18 156 M42 156 L24 138 M42 156 L24 174 M42 156 L42 132"/>
-        <path d="M24 140 Q34 148 42 140 M22 158 Q32 164 42 158" fill="none"/>
-      </g>
-    </g>
-
-    <!-- right arm holding up the glass of water -->
-    <g class="glass-arm">
-      <path d="M210 208 L260 190 L284 174" fill="none" stroke="url(#maskRed)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="web-lines" d="M236 186 L244 208 M264 176 L270 198"/>
-      <g>
-        <path d="M260 112 L312 112 L305 172 Q304 180 296 180 L276 180 Q268 180 267 172 Z"
-              fill="rgba(224,242,254,.55)" stroke="#bae6fd" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M263 130 L309 130 L304 170 Q303 176 297 176 L275 176 Q269 176 268 170 Z" fill="url(#waterBlue)"/>
-        <path d="M263 130 Q275 123 286 130 Q298 137 309 130" fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"/>
-        <rect x="295" y="86" width="7" height="40" rx="3.5" transform="rotate(15 298 106)" fill="#facc15"/>
-        <circle cx="278" cy="152" r="4" fill="#e0f2fe" opacity=".9"/>
-        <circle cx="294" cy="162" r="3" fill="#e0f2fe" opacity=".9"/>
-      </g>
-      <circle cx="286" cy="182" r="14" fill="url(#maskRed)" class="outline"/>
-      <path d="M274 174 Q286 184 298 174" fill="none" stroke="#7f1d1d" stroke-width="3"/>
-    </g>
-
-    <!-- big chibi mask -->
-    <g class="head">
-      <path d="M84 118 C84 66 122 38 170 38 C218 38 256 66 256 118 C256 158 228 196 170 198 C112 196 84 158 84 118 Z"
-            fill="url(#maskRed)" class="outline"/>
-      <g clip-path="url(#headClip)">
-        <g class="web-lines">
-          <ellipse cx="170" cy="118" rx="30" ry="27"/>
-          <ellipse cx="170" cy="118" rx="56" ry="50"/>
-          <ellipse cx="170" cy="118" rx="82" ry="74"/>
-          <path d="M170 34 L170 202 M86 118 L254 118 M112 58 L228 178 M228 58 L112 178 M132 42 L208 194 M208 42 L132 194"/>
-        </g>
-        <ellipse cx="128" cy="66" rx="34" ry="18" fill="#ffffff" opacity=".22" transform="rotate(-18 128 66)"/>
-      </g>
-      <!-- huge white eyes -->
-      <g class="eye">
-        <path d="M96 130 C99 96 128 80 151 93 C158 122 144 152 118 154 C102 153 94 145 96 130 Z"
-              fill="#ffffff" stroke="#111827" stroke-width="8" stroke-linejoin="round"/>
-        <ellipse cx="120" cy="112" rx="13" ry="20" fill="#e0f2fe" opacity=".65" transform="rotate(-14 120 112)"/>
-      </g>
-      <g class="eye">
-        <path d="M244 130 C241 96 212 80 189 93 C182 122 196 152 222 154 C238 153 246 145 244 130 Z"
-              fill="#ffffff" stroke="#111827" stroke-width="8" stroke-linejoin="round"/>
-        <ellipse cx="220" cy="112" rx="13" ry="20" fill="#e0f2fe" opacity=".65" transform="rotate(14 220 112)"/>
-      </g>
-      <path d="M156 176 Q170 186 184 176" fill="none" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </g>
-
-  <!-- floating droplets -->
-  <path class="drop" d="M36 236 Q48 254 48 264 a12 12 0 1 1 -24 0 Q24 254 36 236 Z" fill="#38bdf8"/>
-  <path class="drop-2" d="M310 226 Q319 239 319 246 a9 9 0 1 1 -18 0 Q301 239 310 226 Z" fill="#38bdf8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 910" role="img" aria-label="Spider-Man hanging upside down from a web">
+<title>Spider-Man • Water break</title>
+<style>
+.descent{animation:dropWeb 1.35s cubic-bezier(.25,0,.22,1) both}
+.pendulum{transform-origin:340px 0;animation:hang 4.8s ease-in-out infinite}
+.mask{transform-origin:340px 686px;animation:tilt 6s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:squint 6s ease-in-out infinite}
+.glint{animation:flash 6s ease-in-out infinite}
+@keyframes dropWeb{0%{transform:translateY(-920px)}53%{transform:translateY(24px)}74%{transform:translateY(-14px)}89%{transform:translateY(5px)}100%{transform:translateY(0)}}
+@keyframes hang{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes tilt{0%,17%,65%,100%{transform:rotate(-3deg)}27%,47%{transform:rotate(8deg)}52%{transform:rotate(5deg)}}
+@keyframes squint{0%,30%,39%,100%{transform:scaleY(1)}34%,36%{transform:scaleY(.51)}}
+@keyframes flash{0%,39%{transform:translateX(-190px)}53%,100%{transform:translateX(190px)}}
+@media(prefers-reduced-motion:reduce){.descent,.pendulum,.mask,.eye,.glint{animation:none}}
+</style>
+<defs>
+<linearGradient id="red" x2="1" y2=".18"><stop stop-color="#690622"/><stop offset=".25" stop-color="#ee112a"/><stop offset=".51" stop-color="#ff3136"/><stop offset=".82" stop-color="#c40724"/><stop offset="1" stop-color="#570622"/></linearGradient>
+<linearGradient id="blue" x2=".25" y2="1"><stop stop-color="#56d6ff"/><stop offset=".22" stop-color="#1279c4"/><stop offset=".59" stop-color="#0b336a"/><stop offset="1" stop-color="#070b1d"/></linearGradient>
+<linearGradient id="lens" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#e1f8ff"/><stop offset="1" stop-color="#8fc6e9"/></linearGradient>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#26021b" opacity=".42"/></pattern>
+<path id="chest" d="M293 710L293 665C286 627 168 619 154 541Q140 481 217 433L267 322L289 209H391L413 322L463 433Q540 481 526 541C512 619 394 627 387 665V710Z"/>
+<clipPath id="torso"><use href="#chest"/></clipPath>
+<path id="face" d="M288 697Q340 670 392 697C406 709 424 780 413 810Q401 865 340 865Q279 865 267 810C256 780 274 709 288 697Z"/>
+<clipPath id="head"><use href="#face"/></clipPath>
+<path id="white" d="M328 791Q300 746 276 746Q258 777 274 828Q307 820 328 791Z"/>
+<clipPath id="glass"><use href="#white"/></clipPath>
+<g id="optic"><use href="#white" fill="url(#lens)"/><g clip-path="url(#glass)"><path class="glint" d="M341 730h22l-58 120h-22Z" fill="white"/></g><use href="#white" stroke="#06091a" stroke-width="12" fill="none"/></g>
+<g id="leg" stroke="#070b1b" stroke-width="8" stroke-linejoin="round">
+<path fill="url(#blue)" d="M336 164L230 184Q167 152 112 142C49 133 40 193 68 251Q100 324 166 329Q226 335 293 279L340 270Z"/>
+<path fill="#050a19" stroke="none" d="M66 171Q103 150 122 199Q145 267 208 251L246 243L218 267Q286 245 324 207L323 265Q207 365 129 307Q69 269 66 171"/>
+<path fill="#48c6fa" stroke="none" d="M77 157Q106 133 171 166L195 187L144 173L124 186L117 164Z"/>
+<path fill="url(#red)" d="M207 173Q255 192 277 79Q286 47 303 51L339 87L311 216Q272 187 207 207Z"/>
+<path fill="none" stroke-width="3.5" d="M218 183Q278 192 297 54M236 199Q297 168 319 68M269 113Q296 113 319 141M258 144Q286 143 315 173M244 165Q267 170 283 202"/>
+</g>
+<g id="arm" stroke="#080b1b" stroke-linejoin="round">
+<path stroke-width="8" fill="url(#red)" d="M159 541Q147 503 174 443L234 288Q241 268 269 239L327 139L368 170L304 299Q273 333 254 381L207 511Q199 551 159 541Z"/>
+<path fill="#75001d" stroke="none" d="M175 539L243 359L284 299L354 169L365 172L303 299Q272 332 252 380L205 511Z"/>
+<path fill="none" stroke="#ff9370" stroke-width="7" d="M170 474L243 291L269 250"/>
+<path fill="none" stroke-width="3.4" d="M172 535L250 308L343 150M196 525L264 324L356 160M182 426Q206 424 230 450M196 389Q218 389 244 412M211 350Q235 351 259 372M223 316Q247 315 277 344M237 283Q265 283 299 309M257 252Q282 258 312 281M279 222Q310 229 327 252M296 192Q326 205 341 222M312 164Q333 171 357 195"/>
+</g>
+<g id="badge" fill="#06091a">
+<path d="M340 484L305 475L286 444L296 478L340 495L301 494L281 483L295 504L337 505L301 513L292 550L305 522L340 511L317 530L316 561L325 533L340 520Z"/>
+</g>
+</defs>
+<g class="pendulum"><g class="descent">
+<g class="strand" fill="none" stroke-linecap="round"><path stroke="#08142b" stroke-width="17" d="M340 -60V297"/><path stroke="#d8f5ff" stroke-width="9" d="M340 -60V297"/><path stroke="#68b2d2" stroke-width="4" d="M335 3q28 15 0 28t0 28t0 28t0 28"/></g>
+<use href="#leg"/><use href="#leg" transform="translate(680) scale(-1 1)"/>
+<use href="#chest" fill="url(#red)" stroke="#080b1b" stroke-width="9"/>
+<g clip-path="url(#torso)">
+<path fill="url(#dots)" d="M100 250L340 693L580 260V720H100Z"/>
+<path d="M150 538Q214 603 272 605L314 655L304 699H250ZM530 538Q466 603 408 605L366 655L376 699H430Z" fill="#790123"/>
+<g stroke="#20081c" stroke-width="3.5" fill="none">
+<path d="M280 210Q148 485 112 536Q268 619 292 708"/>
+<path d="M290 210Q180 485 150 536Q280 619 300 708"/>
+<path d="M300 210Q212 485 188 536Q292 619 308 708"/>
+<path d="M310 210Q244 485 226 536Q304 619 316 708"/>
+<path d="M320 210Q276 485 264 536Q316 619 324 708"/>
+<path d="M330 210Q308 485 302 536Q328 619 332 708"/>
+<path d="M340 210Q340 485 340 536Q340 619 340 708"/>
+<path d="M350 210Q372 485 378 536Q352 619 348 708"/>
+<path d="M360 210Q404 485 416 536Q364 619 356 708"/>
+<path d="M370 210Q436 485 454 536Q376 619 364 708"/>
+<path d="M380 210Q468 485 492 536Q388 619 372 708"/>
+<path d="M390 210Q500 485 530 536Q400 619 380 708"/>
+<path d="M400 210Q532 485 568 536Q412 619 388 708"/>
+<path d="M140 235q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 267q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 299q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 331q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 363q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 395q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 427q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 459q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 491q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 523q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 555q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 587q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 619q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 651q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+<path d="M140 683q20 15 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+</g></g>
+<use href="#badge"/><use href="#badge" transform="translate(680) scale(-1 1)"/><path d="M340 448Q359 469 347 492Q358 512 340 524Q322 512 333 492Q321 469 340 448" fill="#06091a"/>
+<path d="M204 497L260 322L294 302Q291 411 237 494ZM476 497L420 322L386 302Q389 411 443 494Z" fill="url(#blue)" stroke="#090d22" stroke-width="8"/>
+<use href="#arm" transform="translate(680) scale(-1 1)"/><use href="#arm"/>
+<path d="M306 161L299 107Q296 78 318 76L339 83L362 61Q387 55 385 85L375 140L366 176Z" fill="url(#red)" stroke="#09091d" stroke-width="8"/>
+<path d="M304 102L337 113L381 92M306 124L339 136L378 114M326 83L331 166M358 77L353 168" fill="none" stroke="#240b1f" stroke-width="4"/>
+<path d="M340 0V84" stroke="#0a1021" stroke-width="16"/><path d="M340 0V84" stroke="#c5efff" stroke-width="8"/>
+<g class="mask">
+<use href="#face" fill="url(#red)" stroke="#08091b" stroke-width="9"/>
+<g clip-path="url(#head)">
+<path d="M258 695Q274 848 373 864H238Z" fill="url(#dots)"/>
+<path d="M382 696Q412 737 405 805" fill="none" stroke="#ff9b6a" stroke-width="9"/>
+<g stroke="#30071b" stroke-width="3.4" fill="none">
+<path d="M140 680L340 791L140 902"/>
+<path d="M190 680L340 791L190 902"/>
+<path d="M240 680L340 791L240 902"/>
+<path d="M290 680L340 791L290 902"/>
+<path d="M340 680L340 791L340 902"/>
+<path d="M390 680L340 791L390 902"/>
+<path d="M440 680L340 791L440 902"/>
+<path d="M490 680L340 791L490 902"/>
+<path d="M540 680L340 791L540 902"/>
+<path d="M321 791q3.8000000000000003 -15.200000000000001 19 -19q15.200000000000001 3.8000000000000003 19 19q-3.8000000000000003 15.200000000000001 -19 19q-15.200000000000001 -3.8000000000000003 -19 -19Z"/>
+<path d="M297 791q8.6 -34.4 43 -43q34.4 8.6 43 43q-8.6 34.4 -43 43q-34.4 -8.6 -43 -43Z"/>
+<path d="M271 791q13.8 -55.2 69 -69q55.2 13.8 69 69q-13.8 55.2 -69 69q-55.2 -13.8 -69 -69Z"/>
+<path d="M246 791q18.8 -75.2 94 -94q75.2 18.8 94 94q-18.8 75.2 -94 94q-75.2 -18.8 -94 -94Z"/>
+</g></g>
+<g class="eye"><use href="#optic"/></g><g transform="translate(680) scale(-1 1)"><g class="eye"><use href="#optic"/></g></g>
+</g></g></g></svg>

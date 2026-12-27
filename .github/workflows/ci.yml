@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate extension structure
+        run: node test/validate.mjs
+      - name: Unit tests (hydration engine)
+        run: node --test test/hydration-engine.test.mjs
+      - name: Syntax-check extension scripts
+        run: |
+          node --check background.js
+          node --check content.js
+          node --check popup.js
+          node --check options.js
+          node --check lib/hydration-engine.js

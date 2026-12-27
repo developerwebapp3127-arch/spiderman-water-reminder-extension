@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spider Peek — Smart Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/spider-logo.svg" alt="" width="64" height="64">
+      <div>
+        <h1>Spider Peek smart settings</h1>
+        <p>Teach your friendly neighborhood reminder when — and how hard — to nag you.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Reminders</h2>
+      <label class="row"><span>Reminders enabled</span><input id="enabled" type="checkbox"></label>
+      <label class="row"><span>Base interval (minutes)</span><input id="intervalMinutes" type="number" min="5" max="240" step="5"></label>
+      <label class="row"><span>Daily goal (glasses)</span><input id="goal" type="number" min="1" max="20"></label>
+      <label class="row">
+        <span>Adaptive scheduling
+          <small>Peek sooner when reminders keep getting missed or snoozed; back off once the goal is met.</small>
+        </span>
+        <input id="adaptive" type="checkbox">
+      </label>
+      <label class="row">
+        <span>Idle-aware
+          <small>Don't peek at an empty chair — wait until you're back at the keyboard.</small>
+        </span>
+        <input id="idleAware" type="checkbox">
+      </label>
+    </section>
+
+    <section>
+      <h2>Quiet hours</h2>
+      <label class="row"><span>Quiet hours enabled</span><input id="quietHoursEnabled" type="checkbox"></label>
+      <label class="row"><span>Quiet from</span><input id="quietStart" type="time"></label>
+      <label class="row"><span>Quiet until</span><input id="quietEnd" type="time"></label>
+      <p class="hint">During quiet hours he stays on the rooftop. The next peek is scheduled for when quiet hours end.</p>
+    </section>
+
+    <section>
+      <h2>Your data</h2>
+      <p class="hint">History is kept for 90 days, only in this browser. Export a backup or move it to another machine.</p>
+      <div class="buttons">
+        <button id="export" type="button">Export data (JSON)</button>
+        <label class="import-label">
+          Import data
+          <input id="import" type="file" accept="application/json" hidden>
+        </label>
+        <button id="reset" type="button" class="danger">Reset today</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" aria-live="polite"></p>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

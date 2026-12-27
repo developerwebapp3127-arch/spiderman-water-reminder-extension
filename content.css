@@ -7,13 +7,13 @@
   right: 28px;
   z-index: 2147483647;
   width: 300px;
-  font-family: "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
   transform: translateY(-115%);
   pointer-events: none;
 }
 .peek.show {
-  animation: drop-in 1.15s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
-  pointer-events: auto;
+  transform: translateY(0);
+
 }
 .peek.leaving {
   animation: climb-out 0.65s ease-in forwards;
@@ -21,11 +21,13 @@
 .swing {
   transform-origin: 50% 0;
 }
-.peek.show .swing {
-  animation: swing 2.8s ease-in-out 0.9s infinite;
+.peek:not(.show) .descent { animation: none; }
+.peek.show .mascot {
+  animation: none;
 }
 .mascot {
-  width: 190px;
+  width: min(202px, 34vh, 68vw);
+  transform-origin: 50% 0;
   margin: 0 auto;
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
 }
@@ -35,8 +37,9 @@
   height: auto;
 }
 .bubble {
+  pointer-events: auto;
   position: relative;
-  margin-top: -18px;
+  margin-top: 12px;
   padding: 16px 18px 14px;
   background: #ffffff;
   color: #111827;
@@ -59,7 +62,7 @@
   transform: translateX(-50%) rotate(45deg);
 }
 .peek.show .bubble {
-  animation: bubble-pop 0.45s cubic-bezier(0.22, 1.6, 0.36, 1) 0.75s forwards;
+  animation: bubble-pop 0.45s cubic-bezier(0.22, 1.6, 0.36, 1) 0.95s forwards;
 }
 .peek.celebrate .mascot {
   animation: celebrate 0.7s ease-in-out;
@@ -94,7 +97,7 @@ button:hover {
   transform: translateY(-1px);
 }
 button.primary {
-  background: #0284c7;
+  background: #ce1030;
   color: #ffffff;
 }
 button:disabled {
@@ -132,16 +135,47 @@ button:disabled {
 }
 @keyframes celebrate {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  35% { transform: translateY(-16px) rotate(-4deg); }
-  70% { transform: translateY(-6px) rotate(4deg); }
+  35% { transform: translateY(-12px) rotate(-2deg); }
+  70% { transform: translateY(-4px) rotate(2deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .peek.show, .peek.leaving, .peek.show .swing,
+  .peek.show, .peek.leaving, .peek.show .mascot,
   .peek.show .bubble, .peek.celebrate .mascot {
+    animation-delay: 0s;
     animation-duration: 0.01s;
     animation-iteration-count: 1;
   }
 }
 @media (max-width: 420px) {
   .peek { right: 10px; width: min(300px, calc(100vw - 20px)); }
+}
+.progress {
+  display: flex;
+  gap: 5px;
+  margin: 2px 0 8px;
+}
+.pdot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 55% 55%;
+  background: #e2e8f0;
+  border: 2px solid #cbd5e1;
+}
+.pdot.full {
+  background: #38bdf8;
+  border-color: #0284c7;
+}
+.peek.urgent .bubble {
+  border-color: #b91c1c;
+  animation: bubble-pop 0.45s cubic-bezier(0.22, 1.6, 0.36, 1) 0.95s forwards,
+    urgent-shake 0.5s ease-in-out 1.6s 3;
+}
+button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+@keyframes urgent-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-1deg); }
+  75% { transform: translateX(4px) rotate(1deg); }
 }
