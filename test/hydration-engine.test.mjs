@@ -87,3 +87,16 @@ test("progress and history pruning", () => {
   }, 90, today);
   assert.deepEqual(Object.keys(pruned), [E.dayKey(today)]);
 });
+
+test("pruneHistory sanitizes imported history", () => {
+  const today = new Date(2026, 11, 27);
+  const clean = E.pruneHistory({
+    "2026-12-27": "5",
+    "2026-12-26": 3.9,
+    "2027-01-01": 9,
+    "not-a-date": 4,
+    "2026-12-25": -2,
+    "2026-12-24": 500,
+  }, 90, today);
+  assert.deepEqual(clean, { "2026-12-27": 5, "2026-12-26": 3, "2026-12-24": 100 });
+});
