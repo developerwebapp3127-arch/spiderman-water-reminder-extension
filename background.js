@@ -6,17 +6,24 @@ const SNOOZE_ALARM = "spider-peek-snooze";
 
 async function getState() {
   const stored = await chrome.storage.local.get({
-    settings: E.DEFAULT_SETTINGS,
     glassesByDay: {},
     missed: 0,
     snoozes: 0,
+    pressureDay: null,
     pendingPeek: false,
     lastReminderAt: null,
   });
-  // Migrate v1 flat settings if present.
-  const legacy = await chrome.storage.local.get(["enabled", "intervalMinutes", "goal"]);
-  const settings = E.clampSettings({ ...legacy, ...stored.settings });
-  return { ...stored, settings };
+  const { settings: storedSettings, ...legacy } = await chrome.storage.local.get(
+    ["settings", "enabled", "intervalMinutes", "goal"]);
+  const settings = E.clampSettings(
+    storedSettings ? { ...E.DEFAULT_SETTINGS, ...storedSettings }
+                   : { ...E.DEFAULT_SETTINGS, ...legacy });
+  const today = E.dayKey();
+  const fresh = stored.pressureDay === today;
+  return { ...stored, settings,
+           missed: fresh ? stored.missed : 0,
+           snoozes: fresh ? stored.snoozes : 0,
+           pressureDay: today };
 }
 
 async function save(patch) {
@@ -50,7 +57,7 @@ async function schedule() {
           snoozes: state.snoozes,
           glassesToday: glassesToday(state),
         });
-    chrome.alarms.create(ALARM, { delayInMinutes: delay, periodInMinutes: delay });
+    chrome.alarms.create(ALARM, { delayInMinutes: delay });
   }
   await updateBadge(state);
 }
@@ -74,14 +81,15 @@ async function peekActiveTab(reason) {
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   if (tab?.id && /^https?:/.test(tab.url || "")) {
     try {
-      await chrome.tabs.sendMessage(tab.id, payload);
+      const ack = await chrome.tabs.sendMessage(tab.id, payload);
+      if (!ack?.ok) throw new Error("overlay did not confirm");
       await save({ pendingPeek: false, lastReminderAt: Date.now() });
       return { ok: true, tabId: tab.id };
     } catch {
       // Content script not ready on this page; fall through to notification.
     }
   }
-  await chrome.notifications.create({
+  await chrome.notifications.create("spider-peek-reminder", {
     type: "basic",
     iconUrl: "icons/icon128.png",
     title: "Your friendly neighborhood reminder",
@@ -94,7 +102,10 @@ async function peekActiveTab(reason) {
 
 async function remind(reason) {
   const state = await getState();
-  if (!state.settings.enabled) return;
+  if (!state.settings.enabled) {
+    if (state.pendingPeek) await save({ pendingPeek: false });
+    return;
+  }
   if (E.isQuietTime(new Date(), state.settings)) {
     await schedule();
     return;
@@ -108,10 +119,17 @@ async function remind(reason) {
     }
   }
   await peekActiveTab(reason);
+  await schedule();
 }
 
 chrome.runtime.onInstalled.addListener(schedule);
-chrome.runtime.onStartup.addListener(schedule);
+chrome.runtime.onStartup.addListener(async () => {
+  if (!(await chrome.alarms.get(ALARM))) await schedule();
+});
+chrome.notifications.onClicked.addListener(async () => {
+  const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  if (tab?.windowId) await chrome.windows.update(tab.windowId, { focused: true });
+});
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === ALARM) remind("timer");
@@ -140,8 +158,9 @@ function publicState(state) {
   };
 }
 
+let queue = Promise.resolve();
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  (async () => {
+  queue = queue.then(async () => {
     const state = await getState();
     switch (message?.type) {
       case "SPIDER_PEEK_GET_STATE":
@@ -149,7 +168,8 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         break;
       case "SPIDER_PEEK_SET_SETTINGS": {
         const settings = E.clampSettings({ ...state.settings, ...message.settings });
-        await save({ settings });
+        await save({ settings,
+          pendingPeek: settings.enabled && settings.idleAware ? state.pendingPeek : false });
         await schedule();
         sendResponse({ ok: true, ...publicState(await getState()) });
         break;
@@ -163,18 +183,19 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
           ...state.glassesByDay,
           [key]: (state.glassesByDay[key] || 0) + 1,
         });
-        await save({ glassesByDay, missed: 0, snoozes: 0 });
+        await save({ glassesByDay, missed: 0, snoozes: 0, pressureDay: E.dayKey() });
         await schedule();
         sendResponse({ ok: true, ...publicState(await getState()) });
         break;
       }
       case "SPIDER_PEEK_SNOOZE":
-        await save({ snoozes: state.snoozes + 1 });
+        await save({ snoozes: state.snoozes + 1, pressureDay: E.dayKey() });
+        await chrome.alarms.clear(ALARM);
         chrome.alarms.create(SNOOZE_ALARM, { delayInMinutes: 10 });
         sendResponse({ ok: true, snoozeMinutes: 10 });
         break;
       case "SPIDER_PEEK_MISSED":
-        await save({ missed: state.missed + 1 });
+        await save({ missed: state.missed + 1, pressureDay: E.dayKey() });
         await schedule();
         sendResponse({ ok: true, missed: state.missed + 1 });
         break;
@@ -216,6 +237,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       default:
         sendResponse({ ok: false });
     }
-  })();
+  }).catch((error) => sendResponse({ ok: false, error: String(error?.message || error) }));
   return true;
 });
