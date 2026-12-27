@@ -37,3 +37,16 @@ button, .import-label {
 }
 button.danger { background: transparent; border: 2px solid #f87171; color: #fecaca; }
 .status { min-height: 22px; text-align: center; color: #bfdbfe; font-weight: 650; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.import-label:focus-within {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
