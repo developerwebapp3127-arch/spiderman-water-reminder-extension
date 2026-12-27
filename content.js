@@ -31,8 +31,8 @@
           <div class="bubble">
             <button class="close" aria-label="Dismiss reminder">&times;</button>
             <p class="title" id="spider-peek-title">Hey! <span data-message>Time to drink some water!</span></p>
-            <div class="progress" data-progress aria-hidden="true"></div>
-            <p class="sub" data-status>One glass now keeps the hero going. Keys: D drank · S snooze · Esc dismiss</p>
+            <div class="progress" data-progress role="img"></div>
+            <p class="sub" data-status aria-live="polite">One glass now keeps the hero going. Keys: D drank · S snooze · Esc dismiss</p>
             <div class="actions">
               <button class="primary" data-action="drank">Drank it</button>
               <button data-action="snooze">Snooze 10 min</button>
@@ -87,7 +87,9 @@
   async function snooze() {
     if (acted) return;
     acted = true;
-    if (inExtension) await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_SNOOZE" });
+    try {
+      if (inExtension) await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_SNOOZE" });
+    } catch { /* background unreachable; still hide */ }
     hide("snoozed");
   }
 
@@ -96,16 +98,17 @@
     const target = event.target;
     if (target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
     const key = event.key.toLowerCase();
-    if (key === "d") drank();
-    else if (key === "s") snooze();
-    else if (key === "escape") hide("dismissed");
+    if (key === "d") { event.preventDefault(); drank(); }
+    else if (key === "s") { event.preventDefault(); snooze(); }
+    else if (key === "escape") { event.preventDefault(); hide("dismissed"); }
   }
 
   async function show(payload = {}) {
     if (!host) {
-      building = building || buildOverlay();
+      building = building || buildOverlay().catch((error) => { building = null; throw error; });
       await building;
     }
+    if (!host.isConnected) document.documentElement.appendChild(host);
     generation += 1;
     clearTimeout(exitTimer);
     acted = false;
@@ -121,7 +124,9 @@
     void peek.offsetWidth;
     peek.classList.add("show");
     shadow.querySelector('[data-action="drank"]').disabled = false;
-    setTimeout(() => shadow.querySelector('[data-action="drank"]').focus({ preventScroll: true }), 900);
+    if (!document.activeElement || document.activeElement === document.body) {
+      setTimeout(() => shadow.querySelector('[data-action="drank"]').focus({ preventScroll: true }), 900);
+    }
     clearTimeout(autoHideTimer);
     autoHideTimer = setTimeout(() => hide("missed"), 60000);
   }
@@ -130,7 +135,7 @@
     if (!host || !visible) return;
     visible = false;
     clearTimeout(autoHideTimer);
-    if (reason === "missed" && inExtension && !acted) {
+    if (reason === "missed" && inExtension && !acted && document.visibilityState === "visible") {
       chrome.runtime.sendMessage({ type: "SPIDER_PEEK_MISSED" }).catch(() => {});
     }
     generation += 1;
@@ -145,8 +150,12 @@
   window.__spiderPeek = { show, hide };
 
   if (inExtension) {
-    chrome.runtime.onMessage.addListener((message) => {
-      if (message?.type === "SPIDER_PEEK_SHOW") show(message);
+    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+      if (message?.type !== "SPIDER_PEEK_SHOW") return;
+      show(message).then(
+        () => sendResponse({ ok: true }),
+        (error) => sendResponse({ ok: false, error: String(error?.message || error) }));
+      return true;
     });
   }
 })();
