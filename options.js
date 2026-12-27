@@ -15,19 +15,17 @@ async function refresh() {
   render(state.settings);
 }
 
-async function save() {
-  const settings = {};
-  for (const field of FIELDS) {
-    const el = $(field);
-    settings[field] = el.type === "checkbox" ? el.checked :
-      el.type === "number" ? Number(el.value) : el.value;
-  }
-  const state = await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_SET_SETTINGS", settings });
+async function save(field) {
+  const el = $(field);
+  const value = el.type === "checkbox" ? el.checked :
+    el.type === "number" ? Number(el.value) : el.value;
+  const state = await chrome.runtime.sendMessage({
+    type: "SPIDER_PEEK_SET_SETTINGS", settings: { [field]: value } });
   render(state.settings);
   $("status").textContent = "Saved. He's adjusting his web-swinging schedule.";
 }
 
-for (const field of FIELDS) $(field).addEventListener("change", save);
+for (const field of FIELDS) $(field).addEventListener("change", () => save(field));
 
 $("export").addEventListener("click", async () => {
   const { data } = await chrome.runtime.sendMessage({ type: "SPIDER_PEEK_EXPORT" });
