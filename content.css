@@ -113,6 +113,36 @@ button:disabled {
   font-size: 22px;
   line-height: 1;
 }
+.progress {
+  display: flex;
+  gap: 5px;
+  margin: 2px 0 8px;
+}
+.pdot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 55% 55%;
+  background: #e2e8f0;
+  border: 2px solid #cbd5e1;
+}
+.pdot.full {
+  background: #38bdf8;
+  border-color: #0284c7;
+}
+.peek.urgent .bubble {
+  border-color: #b91c1c;
+  animation: bubble-pop 0.45s cubic-bezier(0.22, 1.6, 0.36, 1) 0.75s forwards,
+    urgent-shake 0.5s ease-in-out 1.4s 3;
+}
+button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+@keyframes urgent-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-1deg); }
+  75% { transform: translateX(4px) rotate(1deg); }
+}
 @keyframes drop-in {
   0% { transform: translateY(-115%); }
   55% { transform: translateY(14px); }
