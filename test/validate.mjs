@@ -17,7 +17,7 @@ const referenced = new Set([
   ...manifest.content_scripts.flatMap((entry) => entry.js),
   ...manifest.web_accessible_resources.flatMap((entry) => entry.resources),
   "content.css", "popup.css", "popup.js", "options.css", "options.js",
-  "preview.html", "index.html", "CHANGELOG.md",
+  "preview.html", "index.html", "CHANGELOG.md", "docs/demo.gif", "docs/demo.mp4", "docs/make-demo.py",
   "lib/hydration-engine.js", "test/hydration-engine.test.mjs",
   ".github/workflows/ci.yml",
   "assets/generated/spider-water-logo.png",
@@ -32,7 +32,7 @@ for (const svg of ["assets/spider-peek.svg", "assets/spider-logo.svg", "assets/w
   if (!text.includes("<svg") || !text.trimEnd().endsWith("</svg>")) fail(`${svg} is not a complete SVG`);
 }
 const peek = readFileSync(join(root, "assets/spider-peek.svg"), "utf8");
-for (const hook of ["wave", "glass-arm", "eye", "strand"]) {
+for (const hook of ["descent", "pendulum", "mask", "eye", "glint"]) {
   if (!peek.includes(hook)) fail(`spider-peek.svg missing animation hook: ${hook}`);
 }
 
