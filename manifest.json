@@ -24,7 +24,7 @@
       "run_at": "document_idle"
     }
   ],
-  "description": "Chibi Spider-Man peeks into your tab on a web strand and reminds you to drink water.",
+  "description": "Chibi Spider-Man peeks into your tab on a web strand and reminds you to drink water — now with smart scheduling, streaks, and stats.",
   "host_permissions": [
     "http://*/*",
     "https://*/*"
@@ -37,13 +37,15 @@
   },
   "manifest_version": 3,
   "name": "Spider Peek — Drink Water Reminder",
+  "options_page": "options.html",
   "permissions": [
     "alarms",
     "storage",
-    "notifications"
+    "notifications",
+    "idle"
   ],
   "short_name": "Spider Peek",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "web_accessible_resources": [
     {
       "matches": [
